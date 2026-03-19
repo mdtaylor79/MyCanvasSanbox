@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Canvas HTML Converter — Reusable Prompt Guide</title>
+</head>
+<body style="margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;background:#f7f9fa;color:#2a3540;font-size:16px;line-height:1.75;">
+
+<!-- HERO -->
+<div style="background:#00778b;text-align:center;padding:0 2rem 2.5rem;">
+  <div style="display:flex;justify-content:center;">
+    <span style="display:inline-block;background:#ffffff;border:1.5px solid #bdd4d9;border-radius:100px;padding:0.38rem 1.6rem;font-size:0.72rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#005f70;position:relative;top:-18px;">Instructional Resource</span>
+  </div>
+  <h1 style="font-family:Arial,Helvetica,sans-serif;font-weight:300;font-size:2rem;letter-spacing:0.22em;text-transform:uppercase;color:#ffffff;margin:0 0 0.5rem;margin-top:-0.4rem;">Canvas HTML Converter</h1>
+  <p style="font-size:0.8rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.55);margin:0;">Reusable AI Prompt &nbsp;&middot;&nbsp; Style Inlining Guide &nbsp;&middot;&nbsp; Corrective Actions</p>
+</div>
+
+<div style="max-width:860px;margin:0 auto;padding:0 2rem 4rem;">
+
+  <!-- ════ WHAT THIS IS ════ -->
+  <div style="display:flex;flex-direction:column;align-items:center;padding:2.4rem 0 1.4rem;position:relative;">
+    <div style="position:absolute;top:50%;left:0;right:0;height:1px;background:#dde4e8;"></div>
+    <div style="position:relative;z-index:1;width:48px;height:48px;border-radius:50%;border:1.5px solid #dde4e8;background:#f7f9fa;display:flex;align-items:center;justify-content:center;margin-bottom:0.5rem;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7a8f9e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    </div>
+    <span style="position:relative;z-index:1;background:#f7f9fa;padding:0 1rem;font-size:0.74rem;font-weight:700;letter-spacing:0.24em;text-transform:uppercase;color:#2a3540;">What This Is</span>
+  </div>
+
+  <p style="margin-bottom:1rem;font-size:0.95rem;line-height:1.8;">Canvas LMS strips <code style="background:#e8f5f7;padding:0.1rem 0.4rem;border-radius:3px;font-size:0.88rem;color:#005f70;">&lt;style&gt;</code> blocks and external font links from any HTML you paste into the editor. This means all your carefully designed layouts, colors, and typography disappear the moment you save. The fix is simple: every style must be written directly on each HTML element using <code style="background:#e8f5f7;padding:0.1rem 0.4rem;border-radius:3px;font-size:0.88rem;color:#005f70;">style=""</code> attributes.</p>
+
+  <p style="margin-bottom:1rem;font-size:0.95rem;line-height:1.8;">This document gives you a <strong>copy-paste AI prompt</strong> you can use with Claude, ChatGPT, or any AI assistant to automatically convert any styled HTML file into a fully Canvas-safe version — including corrective actions for common problems like font rendering and image alignment.</p>
+
+  <!-- WHY CANVAS STRIPS STYLES -->
+  <div style="border-left:3px solid #00778b;background:#e8f5f7;padding:1rem 1.4rem;border-radius:0 6px 6px 0;margin-bottom:2rem;font-size:0.9rem;line-height:1.75;">
+    <strong style="color:#005f70;">Why does Canvas strip styles?</strong> Canvas sanitizes HTML for security — it removes anything that could break its own interface or inject malicious code. <code style="background:rgba(0,0,0,0.07);padding:0.1rem 0.35rem;border-radius:3px;">&lt;style&gt;</code> blocks, <code style="background:rgba(0,0,0,0.07);padding:0.1rem 0.35rem;border-radius:3px;">&lt;link&gt;</code> tags, <code style="background:rgba(0,0,0,0.07);padding:0.1rem 0.35rem;border-radius:3px;">&lt;script&gt;</code> tags, and external font imports are all removed. Inline <code style="background:rgba(0,0,0,0.07);padding:0.1rem 0.35rem;border-radius:3px;">style=""</code> attributes survive because they are scoped to individual elements and cannot affect Canvas's interface.
+  </div>
+
+  <!-- WHAT SURVIVES VS GETS STRIPPED -->
+  <table style="width:100%;border-collapse:collapse;font-size:0.88rem;margin-bottom:2rem;">
+    <tr style="background:#253746;">
+      <th style="color:#ffffff;padding:0.72rem 1rem;text-align:left;font-weight:500;font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;">HTML Element / Feature</th>
+      <th style="color:#ffffff;padding:0.72rem 1rem;text-align:center;font-weight:500;font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;width:7rem;">Canvas Result</th>
+      <th style="color:#ffffff;padding:0.72rem 1rem;text-align:left;font-weight:500;font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;">Fix</th>
+    </tr>
+    <tr style="border-bottom:1px solid #dde4e8;">
+      <td style="padding:0.72rem 1rem;"><code style="background:#f0f0f0;padding:0.1rem 0.4rem;border-radius:3px;">&lt;style&gt; blocks</code></td>
+      <td style="padding:0.72rem 1rem;text-align:center;"><span style="background:#8b2020;color:#fff;padding:0.15rem 0.6rem;border-radius:4px;font-size:0.72rem;font-weight:700;">STRIPPED</span></td>
+      <td style="padding:0.72rem 1rem;">Move all rules to <code style="background:#f0f0f0;padding:0.1rem 0.4rem;border-radius:3px;">style=""</code> on each element</td>
+    </tr>
+    <tr style="background:#f7f9fa;border-bottom:1px solid #dde4e8;">
+      <td style="padding:0.72rem 1rem;"><code style="background:#f0f0f0;padding:0.1rem 0.4rem;border-radius:3px;">&lt;link href="fonts..."&gt;</code></td>
+      <td style="padding:0.72rem 1rem;text-align:center;"><span style="background:#8b2020;color:#fff;padding:0.15rem 0.6rem;border-radius:4px;font-size:0.72rem;font-weight:700;">STRIPPED</span></td>
+      <td style="padding:0.72rem 1rem;">Use web-safe fonts: Arial, Georgia, Verdana, Times New Roman</td>
+    </tr>
+    <tr style="border-bottom:1px solid #dde4e8;">
+      <td style="padding:0.72rem 1rem;"><code style="background:#f0f0f0;padding:0.1rem 0.4rem;border-radius:3px;">&lt;script&gt; tags</code></td>
+      <td style="padding:0.72rem 1rem;text-align:center;"><span style="background:#8b2020;color:#fff;padding:0.15rem 0.6rem;border-radius:4px;font-size:0.72rem;font-weight:700;">STRIPPED</span></td>
+      <td style="padding:0.72rem 1rem;">Remove all JavaScript; Canvas pages are static only</td>
+    </tr>
+    <tr style="background:#f7f9fa;border-bottom:1px solid #dde4e8;">
+      <td style="padding:0.72rem 1rem;"><code style="background:#f0f0f0;padding:0.1rem 0.4rem;border-radius:3px;">class="" references</code></td>
+      <td style="padding:0.72rem 1rem;text-align:center;"><span style="background:#8b2020;color:#fff;padding:0.15rem 0.6rem;border-radius:4px;font-size:0.72rem;font-weight:700;">BROKEN</span></td>
+      <td style="padding:0.72rem 1rem;">Classes with no matching <code>&lt;style&gt;</code> have no effect; inline instead</td>
+    </tr>
+    <tr style="border-bottom:1px solid #dde4e8;">
+      <td style="padding:0.72rem 1rem;"><code style="background:#f0f0f0;padding:0.1rem 0.4rem;border-radius:3px;">style="" attributes</code></td>
+      <td style="padding:0.72rem 1rem;text-align:center;"><span style="background:#83bc00;color:#fff;padding:0.15rem 0.6rem;border-radius:4px;font-size:0.72rem;font-weight:700;">SAFE ✓</span></td>
+      <td style="padding:0.72rem 1rem;">No action needed — these always survive</td>
+    </tr>
+    <tr style="background:#f7f9fa;border-bottom:1px solid #dde4e8;">
+      <td style="padding:0.72rem 1rem;"><code style="background:#f0f0f0;padding:0.1rem 0.4rem;border-radius:3px;">SVG inline markup</code></td>
+      <td style="padding:0.72rem 1rem;text-align:center;"><span style="background:#83bc00;color:#fff;padding:0.15rem 0.6rem;border-radius:4px;font-size:0.72rem;font-weight:700;">SAFE ✓</span></td>
+      <td style="padding:0.72rem 1rem;">Inline SVG renders fine; avoid external SVG <code>src</code> links</td>
+    </tr>
+    <tr style="background:#f7f9fa;">
+      <td style="padding:0.72rem 1rem;"><code style="background:#f0f0f0;padding:0.1rem 0.4rem;border-radius:3px;">&lt;img src="..."&gt;</code></td>
+      <td style="padding:0.72rem 1rem;text-align:center;"><span style="background:#527600;color:#fff;padding:0.15rem 0.6rem;border-radius:4px;font-size:0.72rem;font-weight:700;">CONDITIONAL</span></td>
+      <td style="padding:0.72rem 1rem;">Must be uploaded to Canvas Files first; external URLs may break</td>
+    </tr>
+  </table>
+
+
+  <!-- ════ THE PROMPT ════ -->
+  <div style="display:flex;flex-direction:column;align-items:center;padding:2.4rem 0 1.4rem;position:relative;">
+    <div style="position:absolute;top:50%;left:0;right:0;height:1px;background:#dde4e8;"></div>
+    <div style="position:relative;z-index:1;width:48px;height:48px;border-radius:50%;border:1.5px solid #dde4e8;background:#f7f9fa;display:flex;align-items:center;justify-content:center;margin-bottom:0.5rem;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7a8f9e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+    </div>
+    <span style="position:relative;z-index:1;background:#f7f9fa;padding:0 1rem;font-size:0.74rem;font-weight:700;letter-spacing:0.24em;text-transform:uppercase;color:#2a3540;">The Reusable Prompt</span>
+  </div>
+
+  <p style="margin-bottom:1rem;font-size:0.95rem;line-height:1.8;">Copy everything inside the box below and paste it into Claude, ChatGPT, or any AI assistant. Then paste your HTML file content after it.</p>
+
+  <!-- PROMPT BOX -->
+  <div style="background:#1a2a35;border-radius:8px;padding:1.5rem 1.8rem;margin-bottom:2rem;position:relative;">
+
+    <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:1rem;border-bottom:1px solid rgba(255,255,255,0.12);padding-bottom:0.75rem;">
+      <span style="width:10px;height:10px;border-radius:50%;background:#8b2020;display:inline-block;"></span>
+      <span style="width:10px;height:10px;border-radius:50%;background:#83bc00;display:inline-block;"></span>
+      <span style="width:10px;height:10px;border-radius:50%;background:#00778b;display:inline-block;"></span>
+      <span style="font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-left:0.4rem;">AI Prompt — Copy Everything Below This Line</span>
+    </div>
+
+    <pre style="white-space:pre-wrap;word-wrap:break-word;font-family:'Courier New',Courier,monospace;font-size:0.82rem;line-height:1.75;color:#c8dde6;margin:0;">Convert the HTML I provide into a fully Canvas LMS-safe version by following every rule and corrective action listed below. Do not skip any step.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CORE CONVERSION RULES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. INLINE ALL CSS
+   - Find every rule inside &lt;style&gt;...&lt;/style&gt; blocks.
+   - Apply each rule directly to every matching HTML element
+     as a style="" attribute.
+   - Remove all &lt;style&gt; blocks from the output entirely.
+   - Remove all class="" and id="" attributes that were only
+     used to reference those style rules.
+
+2. REMOVE EXTERNAL FONT IMPORTS
+   - Delete any &lt;link href="...fonts.googleapis.com..."&gt; tags.
+   - Delete any @import url(...) font rules.
+   - Replace every custom font name in style="" attributes with
+     the closest web-safe fallback:
+       Sans-serif fonts → Arial, Helvetica, sans-serif
+       Serif fonts      → Georgia, 'Times New Roman', serif
+       Monospace fonts  → 'Courier New', Courier, monospace
+   - Do NOT leave a custom font name as the first value in any
+     font-family list — Canvas will render a system default
+     instead, which may look completely different.
+
+3. REMOVE ALL JAVASCRIPT
+   - Delete every &lt;script&gt;...&lt;/script&gt; block.
+   - Remove all on* event attributes (onclick, onload, etc.).
+   - Canvas pages are static — no interactivity is supported.
+
+4. REMOVE THE &lt;head&gt; BLOCK
+   - Delete &lt;!DOCTYPE html&gt;, &lt;html&gt;, &lt;head&gt;, and &lt;body&gt; tags.
+   - Canvas wraps your content in its own page shell.
+   - Keep only the inner content that sits inside &lt;body&gt;.
+
+5. HANDLE CSS VARIABLES
+   - CSS variables (--teal, --navy, etc.) do not work in
+     Canvas because &lt;style&gt; blocks are stripped.
+   - Replace every var(--variable-name) with its actual hex
+     color or value before inlining.
+
+6. PRESERVE SVG ICONS
+   - Inline &lt;svg&gt; elements render correctly in Canvas.
+   - Keep all inline SVG markup exactly as-is.
+   - Do NOT convert SVG to &lt;img src="..."&gt; references.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CORRECTIVE ACTIONS — FONT ISSUES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+After converting, perform these font checks and fix any
+issues found:
+
+CHECK A — No custom font names in font-family
+  Scan every style="" attribute for font-family values.
+  If any custom font name appears (e.g., 'Jost', 'Cormorant
+  Garamond', 'Montserrat', 'Poppins', 'Raleway'), replace it
+  with the appropriate web-safe stack listed in Rule 2.
+  ACTION: Report which fonts were replaced and with what.
+
+CHECK B — No orphaned font-size units
+  Confirm all font-size values use either px or rem.
+  If any use em without a defined parent size, convert to px
+  using 1em = 16px as the base.
+  ACTION: List any em values that were converted.
+
+CHECK C — Letter-spacing on text rendered with fallback fonts
+  Custom fonts and system fonts have different character widths.
+  If letter-spacing was set for a custom font, it may look too
+  wide or too tight with a system font.
+  ACTION: If letter-spacing exceeds 0.15em on body text,
+  reduce it to 0.05em for readability. Keep decorative label
+  spacing (headings, badges, buttons) as-is.
+
+CHECK D — Line-height consistency
+  Confirm all body text has line-height between 1.5 and 1.9.
+  If any block of text has no line-height set, add
+  line-height:1.7 to that element.
+  ACTION: Report any elements where line-height was added.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CORRECTIVE ACTIONS — IMAGE ISSUES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CHECK E — External image URLs
+  Scan all &lt;img src="..."&gt; tags. If any src points to an
+  external URL (not a Canvas Files URL), flag it with a
+  comment in the HTML:
+  &lt;!-- ⚠ EXTERNAL IMAGE: Upload to Canvas Files and replace
+  this src with the Canvas Files URL --&gt;
+  Do NOT remove the image — just flag it.
+  ACTION: List every flagged image src.
+
+CHECK F — Missing width/height on images
+  If any &lt;img&gt; tag has no width or height set in its style=""
+  attribute, add style="max-width:100%;height:auto;" to
+  prevent layout overflow on smaller screens.
+  ACTION: Report how many images were updated.
+
+CHECK G — Background images
+  CSS background-image: url(...) referencing external URLs
+  will not load in Canvas. Flag any such instances:
+  Replace with a solid background-color as a fallback and
+  add a comment: &lt;!-- ⚠ BACKGROUND IMAGE REMOVED: was url(...) --&gt;
+  ACTION: Report any background images removed.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CORRECTIVE ACTIONS — LAYOUT ISSUES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CHECK H — CSS Grid layouts
+  Canvas may not fully support CSS Grid in all browser
+  versions used by learners. If any element uses
+  display:grid, convert it to an equivalent HTML &lt;table&gt;
+  layout with matching column widths using width="" on &lt;td&gt;
+  elements. Set border-spacing on the table for gutters.
+  ACTION: Report any grid layouts that were converted.
+
+CHECK I — Flexbox layouts
+  display:flex is widely supported and can remain. However,
+  flex-wrap:wrap may behave unexpectedly in Canvas's fixed-
+  width content pane. If flex-wrap is used, confirm the
+  container has a max-width set or add one at 100%.
+  ACTION: Report any flex containers that were adjusted.
+
+CHECK J — Fixed or absolute positioning
+  position:fixed and position:sticky do not behave as
+  expected inside Canvas's iframe content area. Replace
+  position:fixed with position:relative and remove any
+  top/left/right/bottom offset values.
+  ACTION: Report any positioning that was changed.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OUTPUT REQUIREMENTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+When you are done:
+
+1. Output the complete converted HTML — no truncation.
+   Begin with the first visible element (e.g., &lt;div&gt; or &lt;table&gt;)
+   and end with the last. No &lt;html&gt;, &lt;head&gt;, or &lt;body&gt; tags.
+
+2. After the HTML, output a CONVERSION REPORT in this format:
+
+   CONVERSION REPORT
+   ─────────────────
+   Fonts replaced:     [list each custom font → replacement]
+   Images flagged:     [list each external image src, or "None"]
+   Layout changes:     [list any grid/flex/position changes, or "None"]
+   Other changes:      [anything else corrected]
+   Canvas-ready:       YES / NO (explain if NO)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+HERE IS THE HTML TO CONVERT:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[PASTE YOUR HTML HERE]</pre>
+  </div>
+
+  <!-- ════ HOW TO USE ════ -->
+  <div style="display:flex;flex-direction:column;align-items:center;padding:2.4rem 0 1.4rem;position:relative;">
+    <div style="position:absolute;top:50%;left:0;right:0;height:1px;background:#dde4e8;"></div>
+    <div style="position:relative;z-index:1;width:48px;height:48px;border-radius:50%;border:1.5px solid #dde4e8;background:#f7f9fa;display:flex;align-items:center;justify-content:center;margin-bottom:0.5rem;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7a8f9e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </div>
+    <span style="position:relative;z-index:1;background:#f7f9fa;padding:0 1rem;font-size:0.74rem;font-weight:700;letter-spacing:0.24em;text-transform:uppercase;color:#2a3540;">Step-by-Step Instructions</span>
+  </div>
+
+  <table style="width:100%;border-collapse:collapse;font-size:0.88rem;margin-bottom:1.5rem;">
+    <tr style="background:#253746;">
+      <th style="color:#ffffff;padding:0.72rem 1rem;text-align:center;font-weight:500;font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;width:3rem;">Step</th>
+      <th style="color:#ffffff;padding:0.72rem 1rem;text-align:left;font-weight:500;font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;">Action</th>
+      <th style="color:#ffffff;padding:0.72rem 1rem;text-align:left;font-weight:500;font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;">Details</th>
+    </tr>
+    <tr style="border-bottom:1px solid #dde4e8;">
+      <td style="padding:0.72rem 1rem;text-align:center;font-weight:700;color:#00778b;font-size:1.1rem;">1</td>
+      <td style="padding:0.72rem 1rem;"><strong>Copy the prompt</strong></td>
+      <td style="padding:0.72rem 1rem;">Select all text inside the dark prompt box above and copy it to your clipboard.</td>
+    </tr>
+    <tr style="background:#f7f9fa;border-bottom:1px solid #dde4e8;">
+      <td style="padding:0.72rem 1rem;text-align:center;font-weight:700;color:#00778b;font-size:1.1rem;">2</td>
+      <td style="padding:0.72rem 1rem;"><strong>Open your AI tool</strong></td>
+      <td style="padding:0.72rem 1rem;">Open Claude (claude.ai), ChatGPT, or any AI assistant that accepts long text input.</td>
+    </tr>
+    <tr style="border-bottom:1px solid #dde4e8;">
+      <td style="padding:0.72rem 1rem;text-align:center;font-weight:700;color:#00778b;font-size:1.1rem;">3</td>
+      <td style="padding:0.72rem 1rem;"><strong>Paste the prompt</strong></td>
+      <td style="padding:0.72rem 1rem;">Paste the copied prompt into the message input box. Do not send it yet.</td>
+    </tr>
+    <tr style="background:#f7f9fa;border-bottom:1px solid #dde4e8;">
+      <td style="padding:0.72rem 1rem;text-align:center;font-weight:700;color:#00778b;font-size:1.1rem;">4</td>
+      <td style="padding:0.72rem 1rem;"><strong>Add your HTML</strong></td>
+      <td style="padding:0.72rem 1rem;">Paste your full HTML file content where it says <em>[PASTE YOUR HTML HERE]</em> at the very end of the prompt.</td>
+    </tr>
+    <tr style="border-bottom:1px solid #dde4e8;">
+      <td style="padding:0.72rem 1rem;text-align:center;font-weight:700;color:#00778b;font-size:1.1rem;">5</td>
+      <td style="padding:0.72rem 1rem;"><strong>Send and wait</strong></td>
+      <td style="padding:0.72rem 1rem;">Send the message. The AI will output the full converted HTML followed by a Conversion Report.</td>
+    </tr>
+    <tr style="background:#f7f9fa;border-bottom:1px solid #dde4e8;">
+      <td style="padding:0.72rem 1rem;text-align:center;font-weight:700;color:#00778b;font-size:1.1rem;">6</td>
+      <td style="padding:0.72rem 1rem;"><strong>Review the report</strong></td>
+      <td style="padding:0.72rem 1rem;">Read the Conversion Report at the bottom of the AI's response. Note any flagged images — those need to be uploaded to Canvas Files manually.</td>
+    </tr>
+    <tr style="border-bottom:1px solid #dde4e8;">
+      <td style="padding:0.72rem 1rem;text-align:center;font-weight:700;color:#00778b;font-size:1.1rem;">7</td>
+      <td style="padding:0.72rem 1rem;"><strong>Copy the HTML output</strong></td>
+      <td style="padding:0.72rem 1rem;">Copy only the HTML portion of the AI's response (everything before the Conversion Report).</td>
+    </tr>
+    <tr style="background:#f7f9fa;">
+      <td style="padding:0.72rem 1rem;text-align:center;font-weight:700;color:#00778b;font-size:1.1rem;">8</td>
+      <td style="padding:0.72rem 1rem;"><strong>Paste into Canvas</strong></td>
+      <td style="padding:0.72rem 1rem;">In Canvas, open your page editor &rarr; click the <strong>HTML Editor</strong> button <code style="background:#e8f5f7;padding:0.1rem 0.35rem;border-radius:3px;">(&lt; &gt;)</code> &rarr; select all &rarr; paste &rarr; Save.</td>
+    </tr>
+  </table>
+
+  <!-- ════ TROUBLESHOOTING ════ -->
+  <div style="display:flex;flex-direction:column;align-items:center;padding:2.4rem 0 1.4rem;position:relative;">
+    <div style="position:absolute;top:50%;left:0;right:0;height:1px;background:#dde4e8;"></div>
+    <div style="position:relative;z-index:1;width:48px;height:48px;border-radius:50%;border:1.5px solid #dde4e8;background:#f7f9fa;display:flex;align-items:center;justify-content:center;margin-bottom:0.5rem;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7a8f9e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    </div>
+    <span style="position:relative;z-index:1;background:#f7f9fa;padding:0 1rem;font-size:0.74rem;font-weight:700;letter-spacing:0.24em;text-transform:uppercase;color:#2a3540;">Troubleshooting Common Issues</span>
+  </div>
+
+  <!-- Problem cards -->
+  <table style="width:100%;border-collapse:separate;border-spacing:0 8px;margin-bottom:1rem;">
+
+    <tr style="vertical-align:top;">
+      <td style="border:1px solid #dde4e8;border-left:3px solid #8b2020;border-radius:0 6px 6px 0;padding:1rem 1.2rem;background:#ffffff;">
+        <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#8b2020;margin-bottom:0.4rem;">Problem</div>
+        <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.4rem;">Styles disappeared after pasting into Canvas</div>
+        <div style="font-size:0.84rem;color:#445;line-height:1.6;"><strong>Cause:</strong> The HTML still contains a <code style="background:#f0f0f0;padding:0.1rem 0.35rem;border-radius:3px;">&lt;style&gt;</code> block. <strong>Fix:</strong> Run the prompt again and confirm the AI removed all style blocks and moved every rule to inline <code>style=""</code> attributes. Search the output for the word <code>style&gt;</code> — if it appears, the conversion is incomplete.</div>
+      </td>
+    </tr>
+
+    <tr style="vertical-align:top;">
+      <td style="border:1px solid #dde4e8;border-left:3px solid #8b2020;border-radius:0 6px 6px 0;padding:1rem 1.2rem;background:#ffffff;">
+        <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#8b2020;margin-bottom:0.4rem;">Problem</div>
+        <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.4rem;">Text looks different — wrong font or weird spacing</div>
+        <div style="font-size:0.84rem;color:#445;line-height:1.6;"><strong>Cause:</strong> A custom Google Font was used and Canvas stripped the import. The browser is now substituting a default system font, which has different character widths and spacing. <strong>Fix:</strong> In the prompt output, search for any font-family value that is not Arial, Georgia, Verdana, Times New Roman, or Courier New. Replace those values. Also reduce letter-spacing on body text to 0.03em–0.05em if text looks stretched.</div>
+      </td>
+    </tr>
+
+    <tr style="vertical-align:top;">
+      <td style="border:1px solid #dde4e8;border-left:3px solid #527600;border-radius:0 6px 6px 0;padding:1rem 1.2rem;background:#ffffff;">
+        <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#527600;margin-bottom:0.4rem;">Problem</div>
+        <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.4rem;">Images are broken or not showing</div>
+        <div style="font-size:0.84rem;color:#445;line-height:1.6;"><strong>Cause:</strong> Images linked from external URLs may be blocked by Canvas or the external server. <strong>Fix:</strong> Download each image file, upload it to <strong>Canvas Files</strong> in your course, then copy the Canvas file URL and replace the original <code>src</code> value in the HTML. Look for the <code>&lt;!-- ⚠ EXTERNAL IMAGE --&gt;</code> comments the AI inserted.</div>
+      </td>
+    </tr>
+
+    <tr style="vertical-align:top;">
+      <td style="border:1px solid #dde4e8;border-left:3px solid #527600;border-radius:0 6px 6px 0;padding:1rem 1.2rem;background:#ffffff;">
+        <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#527600;margin-bottom:0.4rem;">Problem</div>
+        <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.4rem;">Two-column layout collapsed into one column</div>
+        <div style="font-size:0.84rem;color:#445;line-height:1.6;"><strong>Cause:</strong> CSS Grid or Flexbox layouts sometimes collapse in Canvas's content pane. <strong>Fix:</strong> Use an HTML <code>&lt;table&gt;</code> layout instead of grid or flex for side-by-side columns. Ask the AI: <em>"Convert all flex/grid two-column layouts to HTML table layouts with matching widths."</em></div>
+      </td>
+    </tr>
+
+    <tr style="vertical-align:top;">
+      <td style="border:1px solid #dde4e8;border-left:3px solid #00778b;border-radius:0 6px 6px 0;padding:1rem 1.2rem;background:#ffffff;">
+        <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#00778b;margin-bottom:0.4rem;">Problem</div>
+        <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.4rem;">The AI truncated the output — HTML is cut off</div>
+        <div style="font-size:0.84rem;color:#445;line-height:1.6;"><strong>Cause:</strong> Very long HTML files may exceed the AI's output limit in a single response. <strong>Fix:</strong> After the AI stops, type: <em>"Continue the output from where you left off."</em> Repeat until the full HTML and Conversion Report are complete. Then combine all parts manually.</div>
+      </td>
+    </tr>
+
+    <tr style="vertical-align:top;">
+      <td style="border:1px solid #dde4e8;border-left:3px solid #00778b;border-radius:0 6px 6px 0;padding:1rem 1.2rem;background:#ffffff;">
+        <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#00778b;margin-bottom:0.4rem;">Problem</div>
+        <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.4rem;">Colors look washed out or wrong</div>
+        <div style="font-size:0.84rem;color:#445;line-height:1.6;"><strong>Cause:</strong> CSS variables like <code>var(--teal)</code> were not fully resolved before inlining. Canvas ignores <code>var()</code> entirely since there is no <code>:root</code> block to define them. <strong>Fix:</strong> Ask the AI: <em>"Search the output for any remaining var(--...) references and replace each one with its actual hex color value."</em></div>
+      </td>
+    </tr>
+
+  </table>
+
+  <!-- QUICK FOLLOW-UP PROMPTS -->
+  <div style="display:flex;flex-direction:column;align-items:center;padding:2.4rem 0 1.4rem;position:relative;">
+    <div style="position:absolute;top:50%;left:0;right:0;height:1px;background:#dde4e8;"></div>
+    <div style="position:relative;z-index:1;width:48px;height:48px;border-radius:50%;border:1.5px solid #dde4e8;background:#f7f9fa;display:flex;align-items:center;justify-content:center;margin-bottom:0.5rem;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7a8f9e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    </div>
+    <span style="position:relative;z-index:1;background:#f7f9fa;padding:0 1rem;font-size:0.74rem;font-weight:700;letter-spacing:0.24em;text-transform:uppercase;color:#2a3540;">Useful Follow-Up Prompts</span>
+  </div>
+
+  <p style="margin-bottom:1rem;font-size:0.95rem;line-height:1.8;">After the main conversion, you can send these follow-up prompts to the AI in the same conversation to make additional refinements:</p>
+
+  <div style="background:#1a2a35;border-radius:8px;padding:1.2rem 1.5rem;margin-bottom:0.75rem;">
+    <div style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:0.5rem;">Increase font sizes</div>
+    <code style="font-family:'Courier New',Courier,monospace;font-size:0.84rem;color:#c8dde6;line-height:1.6;">Increase every font-size value in the converted HTML by 3px. If the value is in rem, add 0.18rem. List every change made.</code>
+  </div>
+
+  <div style="background:#1a2a35;border-radius:8px;padding:1.2rem 1.5rem;margin-bottom:0.75rem;">
+    <div style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:0.5rem;">Fix remaining CSS variables</div>
+    <code style="font-family:'Courier New',Courier,monospace;font-size:0.84rem;color:#c8dde6;line-height:1.6;">Search the converted HTML for any remaining var(--...) references. Replace each one with its actual hex color or value. List every replacement made.</code>
+  </div>
+
+  <div style="background:#1a2a35;border-radius:8px;padding:1.2rem 1.5rem;margin-bottom:0.75rem;">
+    <div style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:0.5rem;">Convert grid to table layout</div>
+    <code style="font-family:'Courier New',Courier,monospace;font-size:0.84rem;color:#c8dde6;line-height:1.6;">Convert all display:grid and display:flex multi-column layouts in the converted HTML to HTML &lt;table&gt; layouts. Preserve the same column proportions and spacing. Output the full updated HTML.</code>
+  </div>
+
+  <div style="background:#1a2a35;border-radius:8px;padding:1.2rem 1.5rem;margin-bottom:0.75rem;">
+    <div style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:0.5rem;">Verify Canvas-readiness</div>
+    <code style="font-family:'Courier New',Courier,monospace;font-size:0.84rem;color:#c8dde6;line-height:1.6;">Scan the converted HTML one final time and confirm: (1) no &lt;style&gt; blocks exist, (2) no var(--...) references remain, (3) no external font imports exist, (4) no custom font names remain in font-family values, (5) no JavaScript is present. Report PASS or FAIL for each check.</code>
+  </div>
+
+  <div style="background:#1a2a35;border-radius:8px;padding:1.2rem 1.5rem;margin-bottom:2rem;">
+    <div style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:0.5rem;">Continue truncated output</div>
+    <code style="font-family:'Courier New',Courier,monospace;font-size:0.84rem;color:#c8dde6;line-height:1.6;">Continue the HTML output from where you left off. Do not repeat anything already output. Keep going until you reach the Conversion Report at the end.</code>
+  </div>
+
+  <!-- FONT REFERENCE -->
+  <div style="display:flex;flex-direction:column;align-items:center;padding:2.4rem 0 1.4rem;position:relative;">
+    <div style="position:absolute;top:50%;left:0;right:0;height:1px;background:#dde4e8;"></div>
+    <div style="position:relative;z-index:1;width:48px;height:48px;border-radius:50%;border:1.5px solid #dde4e8;background:#f7f9fa;display:flex;align-items:center;justify-content:center;margin-bottom:0.5rem;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7a8f9e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+    </div>
+    <span style="position:relative;z-index:1;background:#f7f9fa;padding:0 1rem;font-size:0.74rem;font-weight:700;letter-spacing:0.24em;text-transform:uppercase;color:#2a3540;">Canvas-Safe Font Reference</span>
+  </div>
+
+  <table style="width:100%;border-collapse:collapse;font-size:0.88rem;margin-bottom:2rem;">
+    <tr style="background:#253746;">
+      <th style="color:#ffffff;padding:0.72rem 1rem;text-align:left;font-weight:500;font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;">Font Stack</th>
+      <th style="color:#ffffff;padding:0.72rem 1rem;text-align:left;font-weight:500;font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;">Best Used For</th>
+      <th style="color:#ffffff;padding:0.72rem 1rem;text-align:left;font-weight:500;font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;">Replaces</th>
+    </tr>
+    <tr style="border-bottom:1px solid #dde4e8;">
+      <td style="padding:0.72rem 1rem;font-family:Arial,Helvetica,sans-serif;"><code>Arial, Helvetica, sans-serif</code></td>
+      <td style="padding:0.72rem 1rem;">Body text, tables, UI elements</td>
+      <td style="padding:0.72rem 1rem;font-size:0.8rem;color:#7a8f9e;">Jost, Poppins, Raleway, Lato, Nunito, Open Sans, Montserrat, Inter</td>
+    </tr>
+    <tr style="background:#f7f9fa;border-bottom:1px solid #dde4e8;">
+      <td style="padding:0.72rem 1rem;font-family:Georgia,'Times New Roman',serif;"><code>Georgia, 'Times New Roman', serif</code></td>
+      <td style="padding:0.72rem 1rem;">Headings, display text, pull quotes</td>
+      <td style="padding:0.72rem 1rem;font-size:0.8rem;color:#7a8f9e;">Cormorant Garamond, Playfair Display, Merriweather, EB Garamond</td>
+    </tr>
+    <tr style="border-bottom:1px solid #dde4e8;">
+      <td style="padding:0.72rem 1rem;font-family:Verdana,Geneva,sans-serif;"><code>Verdana, Geneva, sans-serif</code></td>
+      <td style="padding:0.72rem 1rem;">High-readability body text, accessibility</td>
+      <td style="padding:0.72rem 1rem;font-size:0.8rem;color:#7a8f9e;">Source Sans Pro, Roboto, Noto Sans</td>
+    </tr>
+    <tr style="background:#f7f9fa;border-bottom:1px solid #dde4e8;">
+      <td style="padding:0.72rem 1rem;font-family:'Courier New',Courier,monospace;"><code>'Courier New', Courier, monospace</code></td>
+      <td style="padding:0.72rem 1rem;">Code snippets, labels, data values</td>
+      <td style="padding:0.72rem 1rem;font-size:0.8rem;color:#7a8f9e;">Space Mono, JetBrains Mono, Fira Code, Source Code Pro</td>
+    </tr>
+    <tr>
+      <td style="padding:0.72rem 1rem;font-family:'Trebuchet MS',sans-serif;"><code>'Trebuchet MS', sans-serif</code></td>
+      <td style="padding:0.72rem 1rem;">Clean modern headers, nav labels</td>
+      <td style="padding:0.72rem 1rem;font-size:0.8rem;color:#7a8f9e;">DM Sans, Work Sans, Barlow</td>
+    </tr>
+  </table>
+
+</div><!-- /content -->
+
+<!-- Footer -->
+<div style="background:#253746;color:rgba(255,255,255,0.45);text-align:center;padding:1.3rem;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;font-family:Arial,Helvetica,sans-serif;">
+  <span style="color:rgba(255,255,255,0.8);">Canvas HTML Converter</span> &nbsp;&middot;&nbsp; Reusable Prompt &amp; Troubleshooting Guide &nbsp;&middot;&nbsp; UNT Health Science Center
+</div>
+
+</body>
+</html>
